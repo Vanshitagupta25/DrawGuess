@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Nunito', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-hand: 'Caveat Brush', 'Fredoka', cursive;
+
+  --color-ink: #2e1065;
+  --color-paper: #fffaf0;
+  --color-sun: #ffd23f;
+  --color-sun-dark: #e0a800;
+  --color-coral: #ff6b6b;
+  --color-coral-dark: #e04848;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: url('/doodle-bg.svg'), linear-gradient(160deg, #5b21b6 0%, #7c3aed 55%, #9d4edd 100%);
+  background-attachment: fixed;
+}
+
+.card {
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  border-radius: 1.5rem;
+  box-shadow: 5px 6px 0 var(--color-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 1rem;
+  padding: 0.55rem 1.1rem;
+  font-weight: 900;
+  color: var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-ink);
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-ink);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-sun);
+}
+.btn-secondary {
+  background: var(--color-coral);
+  color: white;
+  text-shadow: 0 2px 0 rgba(46, 16, 101, 0.45);
+}
+.btn-ghost {
+  background: #ede9fe;
+}
+
+.input {
+  width: 100%;
+  border: 3px solid var(--color-ink);
+  border-radius: 1rem;
+  background: white;
+  padding: 0.6rem 0.9rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  outline: none;
+  box-shadow: inset 0 3px 0 rgba(46, 16, 101, 0.08);
+}
+.input::placeholder {
+  color: #a78bfa;
+}
+.input:focus {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.3);
+}
+
+canvas.draw-surface {
+  touch-action: none;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop {
+  animation: pop 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+.float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.podium-rise {
+  transform-origin: bottom;
+  animation: rise 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translateY(-12vh) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(112vh) rotate(720deg);
+    opacity: 1;
+  }
+}
+.confetti {
+  position: absolute;
+  top: 0;
+  animation: confetti-fall linear 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .bob,
+  .confetti,
+  .pop,
+  .podium-rise {
+    animation: none;
+  }
+  .confetti {
+    display: none;
+  }
+}
