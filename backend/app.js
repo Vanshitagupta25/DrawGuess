@@ -31,7 +31,7 @@ registerSocketHandlers(io, roomManager);
 
 app.get('/', (_req, res) => res.json({ name: 'DrawGuess API', status: 'running' }));
 app.use((_req, res) => res.status(404).json({ error: 'Not found' }));
-// eslint-disable-next-line no-unused-vars
+
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: 'Internal server error' });
